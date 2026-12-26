@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Surligne, traduire un texte sur Mac en le surlignant</title>
+<meta name="description" content="Surligne un texte dans n’importe quelle app de ton Mac, tape ⌥T : la traduction et son explication s’affichent à côté. Gratuit, sans compte.">
+<meta property="og:title" content="Surligne">
+<meta property="og:description" content="Surligne un texte sur ton Mac, tape ⌥T, lis la traduction.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://surligne.nmdapps.io/">
+<meta property="og:image" content="https://surligne.nmdapps.io/icon.png">
+<link rel="icon" type="image/png" href="/icon.png">
+<style>
+:root {
+  color-scheme: light dark;
+  --page: light-dark(#ffffff, #1c1e23);
+  --ink: light-dark(#15171c, #f1f2f4);
+  --muted: light-dark(#565b66, #b3b8c1);
+  --line: light-dark(#dcdee3, #3a3d45);
+  --panel: light-dark(#f3f4f6, #282b32);
+  --marker: #ffe04a;
+  --stroke: light-dark(#ffe04a, #7d6c1c);
+  --focus: light-dark(#1f6feb, #7db1ff);
+  --serif: "Iowan Old Style", Charter, "Bitstream Charter", Georgia, serif;
+}
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+body { background: var(--page); color: var(--ink); font: 17px/1.55 -apple-system, system-ui, "Segoe UI", sans-serif; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+a { color: inherit; text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+kbd { font: inherit; font-weight: 600; padding: 1px 8px; border: 1px solid var(--line); border-radius: 6px; white-space: nowrap; }
+
+.top { display: flex; align-items: center; gap: 10px; padding-top: 24px; font-weight: 600; }
+.top img { width: 34px; height: 34px; }
+
+.hero { padding-top: 64px; }
+h1 { font: 500 clamp(40px, 7.4vw, 88px)/1.16 var(--serif); letter-spacing: -.022em; text-wrap: balance; }
+h1 span { background: var(--marker); color: #15171c; padding: .02em .14em .06em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.lead { max-width: 54ch; margin-top: 30px; font-size: 20px; line-height: 1.5; }
+
+.get { margin-top: 30px; }
+.button { display: inline-block; border: 0; border-radius: 10px; padding: 14px 24px; background: var(--ink); color: var(--page); font: inherit; font-size: 18px; font-weight: 600; text-decoration: none; cursor: pointer; }
+.button:hover { opacity: .88; }
+.get p { margin-top: 12px; max-width: 58ch; color: var(--muted); font-size: 15px; }
+.get .warn { color: var(--ink); border-left: 4px solid var(--marker); padding-left: 12px; }
+
+.demo { display: grid; grid-template-columns: 1.25fr 1fr; gap: 56px; align-items: start; margin-top: 88px; padding-top: 44px; border-top: 1px solid var(--line); }
+.demo .text { font: 27px/1.62 var(--serif); }
+.demo .text button { font: inherit; color: inherit; border: 0; padding: 0 .08em; cursor: pointer; border-radius: 2px; background: linear-gradient(var(--stroke), var(--stroke)) no-repeat 0 88% / 100% 3px; }
+.demo .text button[aria-pressed=true] { background-size: 100% 78%; background-position: 0 60%; }
+.demo .hint { margin-top: 20px; color: var(--muted); font-size: 15px; }
+.panel { background: var(--panel); border-radius: 14px; padding: 24px 26px 26px; min-height: 262px; }
+.panel .from { color: var(--muted); }
+.panel .to { font: 500 29px/1.25 var(--serif); margin: 6px 0 16px; }
+.panel .why { border-top: 1px solid var(--line); padding-top: 16px; font-size: 16px; }
+
+section { margin-top: 112px; }
+h2 { font: 500 clamp(30px, 4vw, 42px)/1.2 var(--serif); letter-spacing: -.012em; margin-bottom: 28px; }
+.rows > div { display: grid; grid-template-columns: 300px 1fr; gap: 6px 40px; padding: 20px 0; border-top: 1px solid var(--line); }
+.rows dt { font-weight: 600; }
+.rows dd { margin: 0; max-width: 62ch; color: var(--muted); }
+.rows dd strong { color: var(--ink); font-weight: 600; }
+.after { max-width: 66ch; margin-top: 22px; }
+
+ol { list-style: none; padding: 0; counter-reset: step; }
+ol li { counter-increment: step; display: grid; grid-template-columns: 56px 1fr; padding: 20px 0; border-top: 1px solid var(--line); }
+ol li::before { content: counter(step); font: 500 30px/1.1 var(--serif); }
+ol b { display: block; font-weight: 600; }
+ol p { max-width: 64ch; color: var(--muted); }
+
+footer { margin-top: 112px; padding: 28px 0 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; }
+
+@media (max-width: 820px) {
+  .wrap { padding: 0 20px; }
+  .hero { padding-top: 44px; }
+  .demo { grid-template-columns: 1fr; gap: 28px; margin-top: 60px; padding-top: 32px; }
+  .demo .text { font-size: 23px; }
+  .rows > div { grid-template-columns: 1fr; }
+  section, footer { margin-top: 76px; }
+  ol li { grid-template-columns: 40px 1fr; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .demo .text button { transition: background-size .22s ease-out, background-position .22s ease-out; }
+}
+</style>
+</head>
+<body>
+<header class="wrap top"><img src="/icon.png" alt="" width="34" height="34">Surligne</header>
+
+<main class="wrap">
+  <div class="hero">
+    <h1><span>Surligne un texte, lis sa traduction.</span></h1>
+    <p class="lead">Dans n’importe quelle app de ton Mac, sélectionne un passage et tape <kbd>⌥ T</kbd>. La traduction et son explication s’affichent juste à côté.</p>
+
+    <div class="get">
+      <a class="button" id="download" href="/telecharger" hidden>Télécharger pour Mac</a>
+      <button class="button" id="share" type="button" hidden>Copier le lien pour mon Mac</button>
+      <p id="note">Surligne fonctionne uniquement sur Mac, avec une puce Apple et macOS 27.3 ou plus récent.</p>
+      <p id="warn" class="warn" role="status" hidden></p>
+      <noscript><p><a href="/telecharger">Télécharger pour Mac</a></p></noscript>
+    </div>
+  </div>
+
+  <div class="demo">
+    <div>
+      <p class="text" lang="en">We meant to leave at six, but the train <button type="button" data-k="late" aria-pressed="false">was running late</button>, so we decided to <button type="button" data-k="most" aria-pressed="true">make the most of it</button> and look for good coffee. By nine the crowd <button type="button" data-k="thin" aria-pressed="false">had thinned out</button>.</p>
+      <p class="hint">Choisis un passage souligné pour voir ce que Surligne en dit.</p>
+    </div>
+    <div class="panel" aria-live="polite">
+      <p class="from" id="from" lang="en">make the most of it</p>
+      <p class="to" id="to">en profiter au maximum</p>
+      <p class="why" id="why">Expression courante : tirer le meilleur d’une situation, même quand elle n’était pas prévue.</p>
+    </div>
+  </div>
+
+  <section>
+    <h2>Ce que tu peux faire</h2>
+    <dl class="rows">
+      <div><dt>Comprendre un texte</dt><dd>Traduction, sens reformulé, expressions clés et exemples.</dd></div>
+      <div><dt>Parler, et écrire traduit</dt><dd>Tape <kbd>⌥ D</kbd> et parle en français. À la fin de ta phrase, sa traduction se colle dans le champ où tu écris.</dd></div>
+      <div><dt>Écouter la prononciation</dt><dd>À vitesse normale ou lente, avec les mots suivis à l’écran. Accent américain ou britannique.</dd></div>
+      <div><dt>Revoir les verbes anglais</dt><dd>Surligne reconnaît le temps utilisé et montre tous les autres.</dd></div>
+      <div><dt>Retenir ce que tu as cherché</dt><dd>Les textes courts deviennent des cartes, à revoir après 1, 3, 7, 16, 35 et 90 jours.</dd></div>
+    </dl>
+    <p class="after">Tout se passe sur ton Mac, avec les outils de traduction de macOS. Surligne est gratuit, ne demande pas de compte et n’envoie pas tes textes en ligne.</p>
+  </section>
+
+  <section id="configuration">
+    <h2>Configuration nécessaire</h2>
+    <dl class="rows">
+      <div><dt>Mac</dt><dd><strong>Puce Apple, M1 ou plus récente.</strong> Les Mac Intel ne sont pas compatibles.</dd></div>
+      <div><dt>Système</dt><dd><strong>macOS 27.3 ou plus récent.</strong> Pour vérifier : menu Pomme, puis À propos de ce Mac.</dd></div>
+      <div><dt>Espace disque</dt><dd><strong>Environ 260 Mo</strong>, plus les langues de traduction que tu télécharges dans macOS.</dd></div>
+      <div><dt>Apple Intelligence</dt><dd>À activer pour les explications. La traduction fonctionne sans.</dd></div>
+      <div><dt>Micro</dt><dd>Seulement pour la dictée traduite.</dd></div>
+    </dl>
+  </section>
+
+  <section id="installer">
+    <h2>Installer Surligne</h2>
+    <ol>
+      <li><div><b>Place l’app dans Applications</b><p>Ouvre le fichier Surligne.zip téléchargé, puis glisse Surligne dans le dossier Applications.</p></div></li>
+      <li><div><b>Autorise la première ouverture</b><p>Ouvre Surligne. macOS la bloque, car l’app n’est pas validée par Apple. Ferme le message, puis va dans Réglages Système, Confidentialité et sécurité, et clique sur « Ouvrir quand même » en bas de la page.</p></div></li>
+      <li><div><b>Autorise la lecture du texte</b><p>Dans Réglages Système, Confidentialité et sécurité, Accessibilité, active Surligne. C’est ce qui lui permet de lire le passage sélectionné.</p></div></li>
+      <li><div><b>Essaie</b><p>Sélectionne une phrase en anglais et tape <kbd>⌥ T</kbd>. Si macOS n’a pas encore la langue, Surligne t’indique où la télécharger.</p></div></li>
+    </ol>
+  </section>
+
+  <footer>Surligne 1.3.1 pour Mac</footer>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const TEXTS = {
+    late: ['was running late', 'avait du retard', '« Run late » se dit d’un train, d’une réunion ou d’une personne en retard.'],
+    most: ['make the most of it', 'en profiter au maximum', 'Expression courante : tirer le meilleur d’une situation, même quand elle n’était pas prévue.'],
+    thin: ['had thinned out', 's’était dispersée', '« Thin out » : devenir moins dense. Ici, il restait de moins en moins de monde.'],
+  };
+  const spots = document.querySelectorAll('[data-k]');
+  for (const spot of spots) spot.onclick = () => {
+    for (const other of spots) other.setAttribute('aria-pressed', String(other === spot));
+    [$('from').textContent, $('to').textContent, $('why').textContent] = TEXTS[spot.dataset.k];
+  };
+
+  // Un iPad se présente comme un Mac, mais il a un écran tactile.
+  const isMac = /Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints < 2;
+  $('download').hidden = !isMac;
+  $('share').hidden = isMac;
+  if (!isMac) {
+    $('note').textContent = 'Surligne fonctionne uniquement sur Mac, avec une puce Apple et macOS 27.3 ou plus récent. Ouvre cette page sur ton Mac pour télécharger l’app.';
+    $('share').onclick = async () => {
+      try { await navigator.clipboard.writeText('https://surligne.nmdapps.io'); $('share').textContent = 'Lien copié'; }
+      catch { $('share').textContent = 'surligne.nmdapps.io'; }
+    };
+    return;
+  }
+
+  // Chrome, Edge et Arc donnent la puce et la version de macOS. Safari et Firefox, non : on ne bloque donc jamais.
+  navigator.userAgentData?.getHighEntropyValues(['architecture', 'platformVersion']).then(({ architecture, platformVersion }) => {
+    const [major, minor = 0] = (platformVersion || '').split('.').map(Number);
+    let message = '';
+    if (architecture === 'x86') message = 'Ce Mac semble avoir une puce Intel. Surligne ne pourra pas s’y ouvrir.';
+    else if (major && (major < 27 || (major === 27 && minor < 3))) message = `Ce Mac est sous macOS ${major}.${minor}. Installe macOS 27.3 ou plus récent avant d’utiliser Surligne.`;
+    if (message) { $('warn').textContent = message; $('warn').hidden = false; }
+  }).catch(() => {});
+})();
+</script>
+</body>
+</html>
