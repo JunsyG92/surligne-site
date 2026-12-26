@@ -97,7 +97,7 @@ footer { margin-top: 112px; padding: 28px 0 48px; border-top: 1px solid var(--li
     <div class="get">
       <a class="button" id="download" href="https://github.com/JunsyG92/surligne-site/releases/latest/download/Surligne.zip" hidden>Télécharger pour Mac</a>
       <button class="button" id="share" type="button" hidden>Copier le lien pour mon Mac</button>
-      <p id="note">Surligne fonctionne uniquement sur Mac, avec une puce Apple et macOS 27.3 ou plus récent.</p>
+      <p id="note">Surligne fonctionne uniquement sur Mac, avec une puce Apple et macOS 26 ou plus récent.</p>
       <p id="warn" class="warn" role="status" hidden></p>
       <noscript><p><a href="https://github.com/JunsyG92/surligne-site/releases/latest/download/Surligne.zip">Télécharger pour Mac</a></p></noscript>
     </div>
@@ -131,7 +131,7 @@ footer { margin-top: 112px; padding: 28px 0 48px; border-top: 1px solid var(--li
     <h2>Configuration nécessaire</h2>
     <dl class="rows">
       <div><dt>Mac</dt><dd><strong>Puce Apple, M1 ou plus récente.</strong> Les Mac Intel ne sont pas compatibles.</dd></div>
-      <div><dt>Système</dt><dd><strong>macOS 27.3 ou plus récent.</strong> Pour vérifier : menu Pomme, puis À propos de ce Mac.</dd></div>
+      <div><dt>Système</dt><dd><strong>macOS 26 ou plus récent.</strong> Pour vérifier : menu Pomme, puis À propos de ce Mac.</dd></div>
       <div><dt>Espace disque</dt><dd><strong>Environ 260 Mo</strong>, plus les langues de traduction que tu télécharges dans macOS.</dd></div>
       <div><dt>Apple Intelligence</dt><dd>À activer pour les explications. La traduction fonctionne sans.</dd></div>
       <div><dt>Micro</dt><dd>Seulement pour la dictée traduite.</dd></div>
@@ -148,7 +148,7 @@ footer { margin-top: 112px; padding: 28px 0 48px; border-top: 1px solid var(--li
     </ol>
   </section>
 
-  <footer>Surligne 1.3.1 pour Mac</footer>
+  <footer>Surligne 1.3.2 pour Mac</footer>
 </main>
 
 <script>
@@ -170,7 +170,7 @@ footer { margin-top: 112px; padding: 28px 0 48px; border-top: 1px solid var(--li
   $('download').hidden = !isMac;
   $('share').hidden = isMac;
   if (!isMac) {
-    $('note').textContent = 'Surligne fonctionne uniquement sur Mac, avec une puce Apple et macOS 27.3 ou plus récent. Ouvre cette page sur ton Mac pour télécharger l’app.';
+    $('note').textContent = 'Surligne fonctionne uniquement sur Mac, avec une puce Apple et macOS 26 ou plus récent. Ouvre cette page sur ton Mac pour télécharger l’app.';
     $('share').onclick = async () => {
       try { await navigator.clipboard.writeText('https://surligne.nmdapps.io'); $('share').textContent = 'Lien copié'; }
       catch { $('share').textContent = 'surligne.nmdapps.io'; }
@@ -183,7 +183,7 @@ footer { margin-top: 112px; padding: 28px 0 48px; border-top: 1px solid var(--li
     const [major, minor = 0] = (platformVersion || '').split('.').map(Number);
     let message = '';
     if (architecture === 'x86') message = 'Ce Mac semble avoir une puce Intel. Surligne ne pourra pas s’y ouvrir.';
-    else if (major && (major < 27 || (major === 27 && minor < 3))) message = `Ce Mac est sous macOS ${major}.${minor}. Installe macOS 27.3 ou plus récent avant d’utiliser Surligne.`;
+    else if (major && major < 26) message = `Ce Mac est sous macOS ${major}.${minor}. Installe macOS 26 ou plus récent avant d’utiliser Surligne.`;
     if (message) { $('warn').textContent = message; $('warn').hidden = false; }
   }).catch(() => {});
 })();
